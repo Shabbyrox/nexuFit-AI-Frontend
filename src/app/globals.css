@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────
+   Design Tokens  — Dark mode (default) & Light mode
+   ────────────────────────────────────────────────────────── */
+
+:root {
+  /* Surface colours */
+  --background: #0b0f14;
+  --background-secondary: #111821;
+  --foreground: #e8ecf1;
+  --foreground-muted: #8b95a5;
+
+  /* Card / glass surfaces */
+  --card-bg: rgba(17, 24, 33, 0.65);
+  --card-border: rgba(255, 255, 255, 0.06);
+  --card-hover-border: rgba(10, 181, 168, 0.25);
+
+  /* Teal accent palette */
+  --accent: #0ab5a8;
+  --accent-hover: #08d4c4;
+  --accent-muted: rgba(10, 181, 168, 0.15);
+  --accent-glow: rgba(10, 181, 168, 0.35);
+
+  /* Macro result colours */
+  --calories: #f59e0b;
+  --protein: #3b82f6;
+  --carbs: #a855f7;
+  --fats: #ef4444;
+  --volume: #0ab5a8;
+
+  /* Misc */
+  --radius: 1rem;
+  --glass-blur: 16px;
+}
+
+/* Light‑mode overrides */
+[data-theme="light"] {
+  --background: #f4f6f9;
+  --background-secondary: #ffffff;
+  --foreground: #111827;
+  --foreground-muted: #6b7280;
+
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-hover-border: rgba(10, 181, 168, 0.35);
+
+  --accent-muted: rgba(10, 181, 168, 0.1);
+  --accent-glow: rgba(10, 181, 168, 0.2);
+}
+
+/* ──────────────────────────────────────────────────────────
+   Tailwind v4  @theme  — maps CSS vars → utility classes
+   ────────────────────────────────────────────────────────── */
+
+@theme inline {
+  /* Colours */
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-card-hover-border: var(--card-hover-border);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-glow: var(--accent-glow);
+
+  --color-calories: var(--calories);
+  --color-protein: var(--protein);
+  --color-carbs: var(--carbs);
+  --color-fats: var(--fats);
+  --color-volume: var(--volume);
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Border radius */
+  --radius-card: var(--radius);
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-slide-up: slide-up 0.6s ease-out forwards;
+  --animate-shimmer: shimmer 2s linear infinite;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Keyframes
+   ────────────────────────────────────────────────────────── */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px var(--accent-glow); }
+  50% { box-shadow: 0 0 24px var(--accent-glow), 0 0 48px var(--accent-muted); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ──────────────────────────────────────────────────────────
+   Base styles
+   ────────────────────────────────────────────────────────── */
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--foreground-muted);
+  border-radius: 999px;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+
+/* Glass utility */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--card-border);
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 50%, #6ee7b7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Drag‑and‑drop active state */
+.drop-active {
+  border-color: var(--accent) !important;
+  background: var(--accent-muted) !important;
+}
